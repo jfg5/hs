@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:radial-gradient(120% 55% at 50% 0,#33106e,#0b0620 62%) fixed #0b0620;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-width:0;padding:18px 16px 120px;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:16px}
+.clock{font-size:64px;font-weight:300;line-height:1;letter-spacing:-2px}
+.date{font-size:17px;color:#cfc6e6;margin-top:6px}
+.wx{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:300;padding-left:16px;border-left:1px solid #ffffff22;flex:1}
+.wx small{display:block;font-size:12px;color:#b4a9d3;font-weight:400}
+.rnd{width:52px;height:52px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff22;color:#fff;font-size:20px;cursor:pointer}
+#tabs{display:flex;gap:10px;overflow-x:auto;margin:18px -16px 16px;padding:0 16px;scrollbar-width:none}
+.pill{flex:none;padding:14px 26px;border-radius:30px;font-size:19px;background:#ffffff10;border:1px solid #ffffff1f;color:#d6cdee;cursor:pointer}
+.pill.act{background:linear-gradient(90deg,#f7c76a,#f08cc2);color:#2a1238;border-color:transparent;font-weight:600}
+.cam{position:relative;height:240px;border-radius:28px;overflow:hidden;grid-column:1/-1;cursor:pointer;background:linear-gradient(#6ab4ee 0 55%,#8a7a6a 55% 70%,#4d6b3c 70%)}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000a)}
+.cam .l{position:absolute;left:18px;bottom:14px;z-index:2;font-size:22px;font-weight:600}
+.cam .l small{display:block;font-size:15px;font-weight:400;color:#ddd}
+.live{position:absolute;right:16px;bottom:16px;z-index:2;padding:12px 26px;border-radius:30px;background:linear-gradient(90deg,#9a3df0,#ee4fc1);font-size:20px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.t{min-width:0;border-radius:26px;padding:16px;min-height:132px;cursor:pointer;transition:transform .12s,background .2s}
+.t:active{transform:scale(.96)}
+.t.on{background:linear-gradient(135deg,#f6eefd,#dccaf1);color:#1d1036}
+.t.off{background:#ffffff0a;border:1px solid #ffffff1a;color:#9d93b8}
+.t.na{background:#6f6a8a;color:#cbc6dd;cursor:default}
+.ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:#8b4cf0}
+.light .ic,.ic.light{background:#7a5a2c}.ic.climate{background:#e83fb4}.t.off .ic{background:#ffffff12}.t.na .ic{background:#00000033}
+.n{font-size:20px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.s{font-size:16px;opacity:.7;margin-top:4px;overflow-wrap:anywhere}
+.gtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.gd{width:64px;height:48px;border-radius:10px 10px 4px 4px;border:3px solid currentColor;overflow:hidden;position:relative;background:linear-gradient(#4a3a78,#1d1036)}
+.gd .door{position:absolute;inset:0;background:repeating-linear-gradient(#cdbbe8 0 9px,#9a84c4 9px 11px)}
+.gd.open .door{transform:translateY(-88%)}
+.gd.opening .door{animation:gup 6s linear forwards;animation-delay:var(--d)}
+.gd.closing .door{animation:gdn 6s linear forwards;animation-delay:var(--d)}
+@keyframes gup{from{transform:translateY(0)}to{transform:translateY(-88%)}}
+@keyframes gdn{from{transform:translateY(-88%)}to{transform:translateY(0)}}
+.gb{padding:9px 16px;border-radius:16px;border:0;background:linear-gradient(90deg,#9a3df0,#ee4fc1);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.gb:disabled{opacity:.45;cursor:default}
+.rnd.on{background:linear-gradient(90deg,#9a3df0,#ee4fc1);border:0}
+.g>[data-e]{position:relative}
+.editing .g>[data-e]{outline:2px dashed #ffffff55;outline-offset:3px}
+.editing .g>[data-e].drg{opacity:.55;transform:scale(1.03)}
+.hd{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:50%;background:#000b;color:#fff;display:grid;place-items:center;font-size:22px;touch-action:none;cursor:grab;z-index:5}
+.eb{font-size:14px;color:#cfc6e6;text-align:center;margin:0 0 14px;line-height:1.4}
+.addc{border:2px dashed #ffffff40!important;background:none!important;color:#cfc6e6!important;cursor:pointer}
+#mc input,#mc label{text-align:left}#mc label.ck{display:flex;gap:10px;align-items:center;color:#fff;font-size:17px}#mc label.ck input{width:auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0b0620ee;border-top:1px solid #ffffff18;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(12px)}
+nav div{width:100%;max-width:520px;display:flex}
+nav button{flex:1;background:none;border:0;color:#cfc6e6;font-size:17px;padding:10px;border-radius:22px;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:26px}
+nav button.act{background:#ffffff1c;color:#fff;border:1px solid #ffffff30}
+.pg{display:none}.pg.show{display:block}
+h2{font-size:26px;font-weight:600;margin:6px 0 14px}
+.row{background:#ffffff10;border-radius:22px;padding:16px;margin-bottom:12px}
+.row b{font-size:19px}.row .b{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button.k{background:#ffffff1c;border:1px solid #ffffff2a;color:#fff;font-size:20px;padding:10px 18px;border-radius:16px;cursor:pointer}
+button.k.p{background:linear-gradient(90deg,#9a3df0,#ee4fc1);border:0}
+label{display:block;font-size:14px;color:#b4a9d3;margin:14px 0 6px}
+input,textarea{width:100%;background:#ffffff10;border:1px solid #ffffff2a;color:#fff;border-radius:14px;padding:12px;font-size:16px;font-family:inherit}
+textarea{height:190px;font-family:ui-monospace,monospace;font-size:13px}
+p.h{font-size:14px;color:#b4a9d3;line-height:1.5;margin-top:8px}
+#m{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#m.show{display:flex}
+#mc{width:100%;max-width:520px;background:#1b0f3a;border-radius:30px 30px 0 0;padding:26px 22px calc(30px + env(safe-area-inset-bottom,0px));text-align:center}
+#mc .big{font-size:76px;font-weight:300;margin:10px 0}
+#mc .ctl{display:flex;justify-content:center;align-items:center;gap:28px}
+#mc .ctl button{width:70px;height:70px;border-radius:50%;font-size:34px;border:0;background:#ffffff1c;color:#fff;cursor:pointer}
+#mc img{width:100%;border-radius:20px;margin-top:12px;background:#000;min-height:200px;object-fit:cover}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#fff;color:#1d1036;padding:10px 18px;border-radius:20px;font-size:15px;display:none;z-index:20}
+</style></head><body>
+<div id="app">
+ <div id="pg-home" class="pg show">
+  <div class="top"><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
+   <div class="wx" id="wx"></div><button class="rnd" data-a="edit" aria-label="Edit dashboard">✎</button></div>
+  <div id="tabs"></div><div id="grid"></div>
+ </div>
+ <div id="pg-tv" class="pg"><h2>TV &amp; media</h2><div id="mp"></div></div>
+ <div id="pg-set" class="pg"><h2>Settings</h2>
+  <p class="h" id="mode"></p>
+  <label>Home Assistant address</label><input id="f-url" placeholder="http://homeassistant.local:8123">
+  <label>Long-lived access token</label><input id="f-tok" type="password" placeholder="Profile → Security → Long-lived access tokens">
+  <label>Weather entity</label><input id="f-wx" placeholder="weather.home">
+  <label>OpenWeather API key</label><input id="f-owkey" type="password" placeholder="Your OpenWeather key">
+  <label>Weather location: city, state, country (like Austin,TX,US) or lat,lon</label><input id="f-owloc" placeholder="City,ST,US">
+  <label>Units</label><input id="f-owu" placeholder="imperial (°F) or metric (°C)">
+  <label>Tiles (JSON): e = entity, n = name, fav = show on Favorites, tab = extra tab name</label><textarea id="f-tiles" spellcheck="false"></textarea>
+  <div class="b" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+   <button class="k p" data-a="save">Save &amp; connect</button><button class="k" data-a="import">Import my devices</button><button class="k" data-a="demo">Back to demo</button></div>
+  <p class="h">Import my devices builds tiles from your lights, switches, thermostats and cameras once you are connected. Rename them or add a "tab" in the JSON.</p>
+ </div>
+</div>
+<nav><div><button data-a="nav" data-e="home" class="act"><i>⌂</i>Home</button><button data-a="nav" data-e="tv"><i>▭</i>TV</button><button data-a="nav" data-e="set"><i>✲</i>Settings</button></div></nav>
+<div id="m"><div id="mc"></div></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const demoTiles=[
+ {e:"camera.front_door",n:"Front Door",fav:true},
+ {e:"light.living_room",n:"Living Room Light",fav:true,tab:"Living Room"},
+ {e:"switch.office_power",n:"Office Power",fav:true,tab:"Office"},
+ {e:"climate.living_room",n:"Living Room Thermostat",fav:true,tab:"Living Room"},
+ {e:"climate.master_bedroom",n:"Master Bedroom Thermostat",fav:true},
+ {e:"light.master_bedroom",n:"Master Bedroom Light",fav:true},
+ {e:"cover.garage_door",n:"Garage Door",fav:true}];
+const mk=(s,a)=>({state:s,attributes:a||{}});
+const demoStates=()=>({
+ "camera.front_door":mk("idle",{}),"light.living_room":mk("unavailable"),"switch.office_power":mk("on"),
+ "climate.living_room":mk("heat",{current_temperature:71,temperature:71,hvac_modes:["off","heat","cool","heat_cool"]}),
+ "climate.master_bedroom":mk("cool",{current_temperature:70,temperature:76,hvac_modes:["off","heat","cool","heat_cool"]}),
+ "light.master_bedroom":mk("unavailable"),"cover.garage_door":mk("closed"),"light.kitchen":mk("on",{friendly_name:"Kitchen Light"}),"light.patio":mk("off",{friendly_name:"Patio Light"}),"switch.fan":mk("off",{friendly_name:"Ceiling Fan"}),"weather.home":mk("sunny",{temperature:52}),
+ "media_player.living_room_tv":mk("playing",{friendly_name:"Living Room TV",media_title:"Demo show"})});
+let cfg=JSON.parse(localStorage.getItem('dash')||'null')||{url:'',token:'',wx:'weather.home',tiles:demoTiles};
+let drag=null,editing=false;
+const save=()=>localStorage.setItem('dash',JSON.stringify(cfg));
+let st={},ws,mid=1,tab='Favorites',snap=Date.now(),openE=null,liveT=null;
+if(!cfg.token&&cfg.v!=2){cfg.tiles=demoTiles;cfg.v=2}
+const demo=()=>!cfg.token,base=()=>cfg.url.replace(/\/$/,'');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)};
+
+function connect(){
+ if(demo()){st=demoStates();render();return}
+ try{ws=new WebSocket(base().replace(/^http/,'ws')+'/api/websocket')}catch(x){toast('Check the address');return}
+ ws.onmessage=ev=>{const m=JSON.parse(ev.data);
+  if(m.type=='auth_required')ws.send(JSON.stringify({type:'auth',access_token:cfg.token}));
+  else if(m.type=='auth_ok'){ws.send(JSON.stringify({id:1,type:'get_states'}));ws.send(JSON.stringify({id:2,type:'subscribe_events',event_type:'state_changed'}));mid=3}
+  else if(m.type=='auth_invalid')toast('Token not accepted');
+  else if(m.id==1&&m.result){m.result.forEach(s=>st[s.entity_id]=s);render()}
+  else if(m.type=='event'){const d=m.event.data;if(d.new_state)st[d.entity_id]=d.new_state;render()}};
+ ws.onclose=()=>{if(!demo())setTimeout(connect,4000)};
+}
+function call(dom,svc,data){
+ if(demo()){const s=st[data.entity_id];if(!s||s.state=='unavailable')return;
+  if(svc=='toggle')s.state=s.state=='on'?'off':'on';
+  if(svc=='set_temperature')s.attributes.temperature=data.temperature;
+  if(svc=='set_hvac_mode')s.state=data.hvac_mode;
+  if(svc=='media_play_pause')s.state=s.state=='playing'?'paused':'playing';
+  render();return}
+ if(ws&&ws.readyState==1)ws.send(JSON.stringify({id:mid++,type:'call_service',domain:dom,service:svc,service_data:data}));
+ else toast('Not connected')}
+
+const gO={},gS={};
+function gstate(e){const s=st[e]||mk('unavailable');let v=s.state;const o=gO[e];
+ if(o){if(Date.now()>o.until||v==o.target)delete gO[e];else v=o.s}return v}
+function gtile(t){const s=st[t.e]||mk('unavailable'),v=gstate(t.e),na=s.state=='unavailable'||s.state=='unknown',mv=v=='opening'||v=='closing';
+ let el=0;if(mv){gS[t.e]=gS[t.e]||Date.now();el=(Date.now()-gS[t.e])/1000}else delete gS[t.e];
+ const lab={open:'Open',closed:'Closed',opening:'Opening…',closing:'Closing…'}[v]||cap(v),op=v=='open'||v=='opening';
+ return `<div class="t ${na?'na':v=='closed'?'off':'on'}" data-e="${t.e}" data-a="${na?'':'garage'}"><div class="gtop"><div class="gd ${na?'closed':v}" style="--d:-${el.toFixed(2)}s"><div class="door"></div></div></div><div class="n">${t.n||t.e}</div><div class="s">${na?'No response':lab}</div></div>`}
+let ow=null;
+function owIcon(d){const id=d.weather[0].id,n=d.weather[0].icon.endsWith('n');
+ return id<300?'⛈':id<600?'🌧':id<700?'❄️':id<800?'🌫':id==800?(n?'🌙':'☀️'):id<803?(n?'☁️':'⛅'):'☁️'}
+async function fetchWx(){if(!cfg.owKey||!cfg.owLoc)return;
+ const l=cfg.owLoc.trim(),ll=l.match(/^(-?[\d.]+)\s*,\s*(-?[\d.]+)$/),q=ll?`lat=${ll[1]}&lon=${ll[2]}`:`q=${encodeURIComponent(l)}`;
+ try{const x=await fetch(`https://api.openweathermap.org/data/2.5/weather?${q}&units=${cfg.owUnits||'imperial'}&appid=${cfg.owKey}`);
+  if(!x.ok)throw 0;ow=await x.json();render()}catch(e){toast('Weather: check key and location (new keys can take a couple hours)')}}
+function tile(t){
+ const s=st[t.e]||mk('unavailable'),d=t.e.split('.')[0],a=s.attributes||{};
+ const na=s.state=='unavailable'||s.state=='unknown';
+ let ic=d=='light'?'💡':d=='climate'?'🌡':'⚡',cls=s.state=='on'?'on':'off',sub=s.state=='on'?'On':'Off';
+ if(d=='climate'){cls='on';const tg=a.temperature??a.target_temp_low,cur=Math.round(a.current_temperature);
+  sub=`${isNaN(cur)?'--':cur}° inside · ${s.state=='off'?'Off':cap(s.state.replace('_',' '))+(tg!=null?' '+Math.round(tg)+'°':'')}`}
+ if(na){cls='na';sub='No response'}
+ return `<div class="t ${cls}" data-a="${na?'':d=='climate'?'clim':'tog'}" data-e="${t.e}"><div class="ic ${d}">${ic}</div><div class="n">${t.n||a.friendly_name||t.e}</div><div class="s">${sub}</div></div>`}
+function cam(t){
+ const a=(st[t.e]||{}).attributes||{};let u='';
+ if(!demo()&&a.entity_picture)u=base()+a.entity_picture+(a.entity_picture.includes('?')?'&':'?')+'t='+snap;
+ return `<div class="cam" data-a="live" data-e="${t.e}">${u?`<img src="${u}" alt="">`:''}<div class="l">${t.n||a.friendly_name||t.e}<small>Tap for live view</small></div><div class="live">▶ Live</div></div>`}
+
+function render(){
+ if(drag)return;
+ const T=cfg.tiles,isC=t=>t.e.startsWith('camera.');
+ const tabs=['Favorites','Cameras',...new Set(T.map(t=>t.tab).filter(Boolean))];
+ if(!tabs.includes(tab))tab='Favorites';
+ $('#tabs').innerHTML=tabs.map(x=>`<div class="pill ${x==tab?'act':''}" data-a="tab" data-e="${x}">${x=='Favorites'?'★ ':''}${x}</div>`).join('');
+ const L=tab=='Favorites'?T.filter(t=>t.fav):tab=='Cameras'?T.filter(isC):T.filter(t=>t.tab==tab);
+ const it=t=>{const h=isC(t)?cam(t):t.e.startsWith('cover.')?gtile(t):tile(t);return editing?h.replace('>','><span class="hd">⠿</span>'):h};
+ $('#grid').innerHTML=(editing?'<div class="eb">Drag ⠿ to rearrange. Tap a tile to rename it, move it to a tab, or remove it.</div>':'')+'<div class="g">'+L.map(it).join('')+(editing?'<div class="t off addc" data-a="addev"><div class="ic">＋</div><div class="n">Add device</div></div>':'')+'</div>';
+ const w=st[cfg.wx]||null,ic={sunny:'☀️','clear-night':'🌙',partlycloudy:'⛅',cloudy:'☁️',rainy:'🌧',pouring:'🌧',snowy:'❄️',windy:'💨',fog:'🌫',lightning:'⛈'};
+ const o=ow?{i:owIcon(ow),t:Math.round(ow.main.temp),s:cap(ow.weather[0].description)}:w?{i:ic[w.state]||'🌤',t:Math.round(w.attributes.temperature),s:cap(w.state.replace(/-/g,' '))}:null;
+ $('#wx').innerHTML=o?`<span>${o.i}</span><span>${o.t}°<small>${o.s}</small></span>`:'';
+ const mp=Object.keys(st).filter(k=>k.startsWith('media_player.'));
+ $('#mp').innerHTML=mp.length?mp.map(k=>{const s=st[k],a=s.attributes;return `<div class="row"><b>${a.friendly_name||k}</b><div class="s" style="opacity:.7">${cap(s.state)}${a.media_title?' · '+a.media_title:''}</div><div class="b"><button class="k" data-a="mp" data-e="${k}" data-s="media_previous_track">⏮</button><button class="k p" data-a="mp" data-e="${k}" data-s="media_play_pause">⏯</button><button class="k" data-a="mp" data-e="${k}" data-s="media_next_track">⏭</button><button class="k" data-a="mp" data-e="${k}" data-s="volume_down">🔉</button><button class="k" data-a="mp" data-e="${k}" data-s="volume_up">🔊</button><button class="k" data-a="mp" data-e="${k}" data-s="toggle">⏻</button></div></div>`}).join(''):'<p class="h">No media players found yet.</p>';
+ if(openE&&openE.startsWith('climate.'))climModal(openE)}
+
+function tickClock(){const n=new Date();$('#clock').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/ ?[AP]M/,'');
+ $('#date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+
+const modal=h=>{$('#mc').innerHTML=h;$('#m').classList.add('show')};
+const closeM=()=>{$('#m').classList.remove('show');openE=null;clearInterval(liveT)};
+function climModal(e){openE=e;const s=st[e],a=s.attributes,tg=Math.round(a.temperature??a.target_temp_low??70);
+ modal(`<div class="n" style="font-size:24px">${a.friendly_name||(cfg.tiles.find(t=>t.e==e)||{}).n||e}</div><div class="s">${Math.round(a.current_temperature)}° inside · ${cap(s.state.replace('_',' '))}</div>
+ <div class="ctl"><button data-a="tmp" data-e="${e}" data-d="-1">−</button><div class="big">${tg}°</div><button data-a="tmp" data-e="${e}" data-d="1">+</button></div>
+ <div class="b" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${(a.hvac_modes||['off','heat','cool']).map(m=>`<button class="k ${m==s.state?'p':''}" data-a="hvac" data-e="${e}" data-s="${m}">${cap(m.replace('_',' '))}</button>`).join('')}</div>`)}
+function liveModal(e){openE=e;const a=(st[e]||{}).attributes||{},name=(cfg.tiles.find(t=>t.e==e)||{}).n||e;
+ if(demo()){modal(`<div class="n" style="font-size:24px">${name}</div><div class="cam" style="margin-top:12px;cursor:default"><div class="live">● Live demo</div></div><p class="h">Connect Home Assistant in Settings to see your real camera.</p>`);return}
+ modal(`<div class="n" style="font-size:24px">${name}</div><img id="lv" alt="Live view" src="${base()}/api/camera_proxy_stream/${e}?token=${a.access_token||''}"><p class="h">If the picture does not move, this camera only gives snapshots and refreshes every 2 seconds.</p>`);
+ const im=$('#lv');im.onerror=()=>{im.onerror=null;const p=()=>{const b=(st[e]||{}).attributes||{};if(b.entity_picture)im.src=base()+b.entity_picture+(b.entity_picture.includes('?')?'&':'?')+'t='+Date.now()};p();liveT=setInterval(p,2000)}}
+
+document.addEventListener('click',ev=>{
+ if(ev.target.id=='m')return closeM();
+ if(editing&&!ev.target.closest('#m')){
+  if(ev.target.closest('.hd'))return;
+  if(ev.target.closest('.addc')){addModal();return}
+  const it=ev.target.closest('.g > [data-e]');if(it){editTile(it.dataset.e);return}}
+ const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,e=el.dataset.e;
+ if(a=='tab'){tab=e;render()}
+ else if(a=='edit'){editing=!editing;document.body.classList.toggle('editing',editing);el.classList.toggle('on',editing);el.textContent=editing?'✓':'✎';render()}
+ else if(a=='esave'){const t=cfg.tiles.find(x=>x.e==e);t.n=$('#e-n').value.trim()||t.n;const tb=$('#e-t').value.trim();if(tb)t.tab=tb;else delete t.tab;t.fav=$('#e-f').checked;save();closeM();render()}
+ else if(a=='edel'){cfg.tiles=cfg.tiles.filter(x=>x.e!=e);save();closeM();render()}
+ else if(a=='addd'){const fv=tab=='Favorites'||tab=='Cameras',t={e,n:(st[e].attributes||{}).friendly_name||e,fav:fv};if(!fv)t.tab=tab;cfg.tiles.push(t);save();closeM();render();toast('Added')}
+ else if(a=='cancel')closeM();
+ else if(a=='tog')call(e.split('.')[0],'toggle',{entity_id:e});
+ else if(a=='clim')climModal(e);
+ else if(a=='live')liveModal(e);
+ else if(a=='tmp'){const s=st[e],t=Math.round(s.attributes.temperature??s.attributes.target_temp_low??70)+ +el.dataset.d;call('climate','set_temperature',{entity_id:e,temperature:t});if(demo())return;s.attributes.temperature=t;climModal(e)}
+ else if(a=='hvac')call('climate','set_hvac_mode',{entity_id:e,hvac_mode:el.dataset.s});
+ else if(a=='garage'){const v=gstate(e);if(v=='opening'||v=='closing')return;const op=v=='open',tg=op?'closed':'open';
+  gO[e]={s:op?'closing':'opening',target:tg,until:Date.now()+8000};delete gS[e];
+  call('cover',op?'close_cover':'open_cover',{entity_id:e});
+  if(demo())setTimeout(()=>{st[e].state=tg;render()},6000);
+  render();setTimeout(render,8100)}
+ else if(a=='mp')call('media_player',el.dataset.s,{entity_id:e});
+ else if(a=='nav'){['home','tv','set'].forEach(p=>$('#pg-'+p).classList.toggle('show',p==e));
+  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('act',['home','tv','set'][i]==e));if(e=='set')fillSet();window.scrollTo(0,0)}
+ else if(a=='save'){try{const t=JSON.parse($('#f-tiles').value);cfg={v:2,url:$('#f-url').value.trim(),token:$('#f-tok').value.trim(),wx:$('#f-wx').value.trim()||'weather.home',owKey:$('#f-owkey').value.trim(),owLoc:$('#f-owloc').value.trim(),owUnits:$('#f-owu').value.trim()||'imperial',tiles:t};localStorage.setItem('dash',JSON.stringify(cfg));location.reload()}catch(x){toast('Tiles JSON has a typo')}}
+ else if(a=='import'){const ks=Object.keys(st).filter(k=>/^(light|switch|climate|camera|cover)\./.test(k));
+  if(demo()||!ks.length)return toast('Connect first, then import');
+  $('#f-tiles').value=JSON.stringify(ks.map((k,i)=>({e:k,n:st[k].attributes.friendly_name||k,fav:i<10})),null,1);toast('Imported. Press Save')}
+ else if(a=='demo'){localStorage.removeItem('dash');location.reload()}
+});
+function editTile(e){const t=cfg.tiles.find(x=>x.e==e);if(!t)return;
+ modal(`<div class="n" style="font-size:22px;-webkit-line-clamp:1">Edit tile</div><div class="s">${e}</div>
+ <label>Name</label><input id="e-n" value="${(t.n||'').replace(/"/g,'&quot;')}">
+ <label>Tab (leave empty for none)</label><input id="e-t" value="${(t.tab||'').replace(/"/g,'&quot;')}" placeholder="Office">
+ <label class="ck"><input type="checkbox" id="e-f" ${t.fav?'checked':''}> Show on Favorites</label>
+ <div class="b" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="k p" data-a="esave" data-e="${e}">Save</button><button class="k" data-a="edel" data-e="${e}">Remove</button><button class="k" data-a="cancel">Cancel</button></div>`)}
+function addModal(){const have=new Set(cfg.tiles.map(t=>t.e)),c=Object.keys(st).filter(k=>/^(light|switch|climate|camera|cover)\./.test(k)&&!have.has(k));
+ modal(`<div class="n" style="font-size:22px;margin-bottom:12px">Add a device</div>`+(c.length?c.map(k=>`<div class="row" data-a="addd" data-e="${k}" style="cursor:pointer;text-align:left"><b>${(st[k].attributes||{}).friendly_name||k}</b><div class="s">${k}</div></div>`).join(''):'<p class="h">Every device is already on your dashboard.</p>')+'<button class="k" data-a="cancel" style="margin-top:6px">Close</button>')}
+function reorder(order){const idx=cfg.tiles.map((t,i)=>order.includes(t.e)?i:-1).filter(i=>i>=0),m={};cfg.tiles.forEach(t=>m[t.e]=t);idx.forEach((i,k)=>cfg.tiles[i]=m[order[k]]);save()}
+document.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.hd');if(!h||!editing)return;drag=h.parentElement;drag.classList.add('drg');ev.preventDefault()});
+document.addEventListener('pointermove',ev=>{if(!drag)return;const x=document.elementFromPoint(ev.clientX,ev.clientY),o=x&&x.closest('.g > [data-e]');if(!o||o==drag)return;
+ const k=[...$('.g').querySelectorAll(':scope > [data-e]')],i=k.indexOf(drag),j=k.indexOf(o);
+ if(i<j)k.slice(i+1,j+1).forEach(n=>drag.before(n));else for(let n=i-1;n>=j;n--)drag.after(k[n])});
+document.addEventListener('pointerup',()=>{if(!drag)return;drag.classList.remove('drg');const order=[...document.querySelectorAll('.g > [data-e]')].map(n=>n.dataset.e);drag=null;reorder(order);render()});
+document.addEventListener('pointercancel',()=>{if(drag){drag.classList.remove('drg');drag=null;render()}});
+function fillSet(){$('#f-url').value=cfg.url;$('#f-tok').value=cfg.token;$('#f-wx').value=cfg.wx;$('#f-owkey').value=cfg.owKey||'';$('#f-owloc').value=cfg.owLoc||'';$('#f-owu').value=cfg.owUnits||'imperial';$('#f-tiles').value=JSON.stringify(cfg.tiles,null,1);
+ $('#mode').textContent=demo()?'Demo mode: nothing here controls real devices yet.':'Connected mode: tiles control your Home Assistant devices.'}
+tickClock();setInterval(tickClock,1000);setInterval(()=>{snap=Date.now();if(!openE&&!editing)render()},30000);connect();fetchWx();setInterval(fetchWx,600000);
+</script></body></html>
